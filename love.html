@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>❤️ Bu sensan</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pink: #ffb6c1;
+        --white: #ffffff;
+        --text: #1f1f1f;
+        --muted: rgba(31, 31, 31, 0.66);
+        --glass: rgba(255, 255, 255, 0.74);
+        --shadow: 0 18px 60px rgba(0, 0, 0, 0.12);
+        --shadow2: 0 14px 34px rgba(255, 182, 193, 0.35);
+        --radius: 22px;
+        --ring: 0 0 0 3px rgba(255, 182, 193, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+
+        background: radial-gradient(
+            900px 600px at 20% 10%,
+            rgba(255, 182, 193, 0.35),
+            transparent 55%
+          ),
+          radial-gradient(
+            800px 600px at 80% 15%,
+            rgba(255, 182, 193, 0.22),
+            transparent 60%
+          ),
+          linear-gradient(180deg, #fff 0%, #fff7f9 60%, #fff 100%);
+      }
+
+      /* floating hearts background */
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+        opacity: 0.85;
+      }
+      .heart {
+        position: absolute;
+        bottom: -60px;
+        font-size: 18px;
+        filter: drop-shadow(0 8px 12px rgba(255, 182, 193, 0.35));
+        opacity: 0.85;
+        animation: floatUp linear infinite;
+        transform: translateZ(0);
+        will-change: transform, opacity;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) translateX(0) scale(0.9);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.85;
+        }
+        60% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-120vh) translateX(var(--drift)) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* top bar */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.55);
+        border-bottom: 1px solid rgba(255, 182, 193, 0.22);
+      }
+      .top {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: rgba(31, 31, 31, 0.78);
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 182, 193, 0.32);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .back:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      }
+      .back:focus {
+        outline: none;
+        box-shadow: var(--shadow2), var(--ring);
+      }
+
+      .musicBtn {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 600;
+        color: #1b1b1b;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 182, 193, 1),
+          rgba(255, 182, 193, 0.75)
+        );
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        transition: transform 0.18s ease, box-shadow 0.18s ease,
+          opacity 0.18s ease;
+        white-space: nowrap;
+      }
+      .musicBtn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.12);
+      }
+      .musicBtn:active {
+        opacity: 0.92;
+        transform: translateY(0);
+      }
+      .musicBtn:focus {
+        outline: none;
+        box-shadow: var(--shadow2), var(--ring);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 26px 16px 56px;
+      }
+
+      .hero {
+        text-align: center;
+        margin: 10px 0 22px;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fadeIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .headline {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(34px, 4.6vw, 54px);
+        margin: 0 0 6px;
+        letter-spacing: 0.2px;
+      }
+      .sub {
+        margin: 0 auto;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      /* gallery grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .card {
+        background: var(--glass);
+        border: 1px solid rgba(255, 182, 193, 0.3);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 14px;
+        overflow: hidden;
+        height: 100%;
+
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+        will-change: opacity, transform;
+        position: relative;
+      }
+      .card.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .img {
+        width: 100%;
+        height: 350px;
+        aspect-ratio: 4 / 3;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+
+        /* placeholder gradient */
+        background: radial-gradient(
+            420px 240px at 20% 20%,
+            rgba(255, 182, 193, 0.4),
+            transparent 60%
+          ),
+          radial-gradient(
+            420px 240px at 85% 30%,
+            rgba(255, 182, 193, 0.18),
+            transparent 60%
+          ),
+          linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.85),
+            rgba(255, 182, 193, 0.18)
+          );
+        border: 1px solid rgba(255, 182, 193, 0.35);
+      }
+
+      .img::after {
+        content: "♡";
+        position: absolute;
+        right: 14px;
+        top: 12px;
+        font-size: 20px;
+        opacity: 0.65;
+      }
+
+      .img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .msg {
+        margin: 12px 4px 2px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .small {
+        margin: 0 4px 6px;
+        color: rgba(31, 31, 31, 0.6);
+        font-size: 12.5px;
+        line-height: 1.6;
+      }
+
+      .note {
+        margin-top: 26px;
+        text-align: center;
+        color: rgba(31, 31, 31, 0.6);
+        font-size: 12.5px;
+      }
+
+      /* page fade transition overlay */
+      .fade-overlay {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        z-index: 9999;
+      }
+      .fade-overlay.show {
+        opacity: 1;
+      }
+
+      /* ---------- motivation box (NEW) ---------- */
+      .moti {
+        margin-top: 22px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(255, 182, 193, 0.35);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px 16px 14px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .moti.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .motiTitle {
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        margin: 0 0 10px;
+      }
+      .motiText {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(22px, 3.5vw, 34px);
+        line-height: 1.25;
+        margin: 0;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .motiHint {
+        margin: 10px 0 0;
+        color: rgba(31, 31, 31, 0.58);
+        font-size: 12.5px;
+      }
+
+      .motiActions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .chipBtn {
+        border: 1px solid rgba(255, 182, 193, 0.35);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 9px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease,
+          opacity 0.18s ease;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      }
+      .chipBtn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 26px rgba(0, 0, 0, 0.1);
+      }
+      .chipBtn:active {
+        transform: translateY(0);
+        opacity: 0.92;
+      }
+      .chipBtn:focus {
+        outline: none;
+        box-shadow: var(--shadow2), var(--ring);
+      }
+
+      /* ---------- like button + toast (NEW) ---------- */
+      .likeBtn {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        border: 1px solid rgba(255, 182, 193, 0.35);
+        background: rgba(255, 255, 255, 0.9);
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      }
+      .likeBtn:hover {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.1);
+      }
+      .likeBtn.active {
+        background: rgba(255, 182, 193, 0.25);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%) translateY(14px);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 182, 193, 0.35);
+        border-radius: 999px;
+        padding: 10px 14px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 99999;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* ---------- sparkle effect (NEW) ---------- */
+      .sparkle {
+        position: absolute;
+        pointer-events: none;
+        font-size: 14px;
+        animation: pop 650ms ease forwards;
+        filter: drop-shadow(0 10px 18px rgba(255, 182, 193, 0.3));
+      }
+      @keyframes pop {
+        0% {
+          transform: translate(-50%, -50%) scale(0.6);
+          opacity: 0;
+        }
+        25% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -90%) scale(1.35);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          flex-wrap: wrap;
+        }
+        .musicBtn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts" aria-hidden="true" id="hearts"></div>
+    <div class="fade-overlay" id="fadeOverlay"></div>
+
+    <header>
+      <div class="top">
+        <a class="back" href="index.html" id="backLink">← Orqaga</a>
+
+        <!-- Optional music -->
+        <button class="musicBtn" id="musicBtn" type="button">
+          🎵 Musiqa: O‘chir
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="headline">Albatta bu san ❤️</h1>
+        <p class="sub">
+          Chunki sen nafaqat tashqi ko‘rinishing bilan, balki qalbingning
+          pokligi, kulgingning iliqligi va ko‘zlaringdagi nur bilan ham hammadan
+          go‘zalsan. Sen bor joyda hamma narsa yanada yorqinroq ko‘rinadi 💗
+        </p>
+      </section>
+
+      <section class="grid" aria-label="Romantik kartochkalar">
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-01-32.jpg"
+              alt="Romantik rasm 1"
+            />
+          </div>
+          <div class="msg">Sokin tabassum 💞</div>
+          <div class="small">
+            Qalbni iliqlik va tinchlik bilan to‘ldiradi. U ichki osoyishtalikni
+            his qilishga yordam beradi va atrofdagilarga mehr va iliqlik
+            tarqatadi. ❤️
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-01-35.jpg"
+              alt="Romantik rasm 2"
+            />
+          </div>
+          <div class="msg">Bu rasimda 🤍</div>
+          <div class="small">
+            Judayam chiroylisan orqa fonga ahamiyat berma Jasur tushib qogan
+            shunga chizib qoyganman.
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-01-36.jpg"
+              alt="Romantik rasm 3"
+            />
+          </div>
+          <div class="msg">Bu rasimda esa hudiki ❤️</div>
+          <div class="small">
+            Bu rasmda hudiki kimdur yep qo‘yayotgandek yoki shunchaki kichik bir
+            narsani hazil bilan qilayotgandek tuyuladi. Go‘yo rasmdagi vaziyat
+            jonli va kulgili, odamni tabassum qilganday his qiladi.
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-01-40.jpg"
+              alt="Romantik rasm 3"
+            />
+          </div>
+          <div class="msg">Har doim shunaqa kulib yur ❤️</div>
+          <div class="small">
+            Har doim shunaqa kulib, hayotdan hursand bo‘lib yur. Hech qachon
+            gam-u tashvishlarga berilmang, qiyinchiliklar bo‘lsa ham yuzingdan
+            tabassum so‘nmasin.
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-01-47.jpg"
+              alt="Romantik rasm 3"
+            />
+          </div>
+          <div class="msg">Bu rasim esa prosta manga yoqadi</div>
+          <div class="small">
+            Hayotning har bir lahzasi qadrli, shuning uchun har bir kuningni
+            quvonch va kulgu bilan to‘ldir. Shunaqa kulib yur, chunki baxt ko‘p
+            hollarda ichimizdagi tabassumdan boshlanadi va sening iliqliging
+            atrofingdagi odamlar qalbiga ham yetadi.
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-03-26.jpg"
+              alt="Romantik rasm 3"
+            />
+          </div>
+          <div class="msg">
+            Bu rasmda u juda yoqimli va samimiy ko‘rinadi 🙂
+          </div>
+          <div class="small">
+            Rasmdagi tabassumi juda iliq va yoqimli. Go‘yo u shunchaki hayotni
+            zavq bilan yashayotgandek, ko‘nglingni ko‘taradi va kulguga undaydi.
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="img">
+            <img
+              src="./img/photo_2026-02-15_17-03-28.jpg"
+              alt="Romantik rasm 3"
+            />
+          </div>
+          <div class="msg">
+            Bu rasmda esa go‘yo dunyo yanada yorqin va chiroyli tuyuladi ✨
+          </div>
+          <div class="small">
+            Bu rasmga qaraganda, go‘yo kimdir shunchaki tabassum qilib hayotga
+            rang qo‘shayotgandek. Uning yuzidagi chiroy va samimiy tabassum
+            ko‘nglingni iliqlik bilan to‘ldiradi va atrofdagilarga ham quvonch
+            ulashadi.
+          </div>
+        </article>
+      </section>
+
+      <!-- ✅ NEW: Motivation block -->
+      <section class="moti reveal" aria-label="Motivatsiya blok">
+        <h3 class="motiTitle">✨ San judayam kuchlisan</h3>
+
+        <p class="motiText" id="motiText">Sen bor ekan — hammasi go‘zal 💗</p>
+
+        <div class="motiActions">
+          <button class="chipBtn" id="nextMoti" type="button">
+            🔁 Keyingi gap
+          </button>
+          <button class="chipBtn" id="copyMoti" type="button">
+            📋 Nusxa olish
+          </button>
+        </div>
+
+        <button class="likeBtn" id="likeBtn" type="button" aria-label="Sevgi">
+          🤍
+        </button>
+      </section>
+
+      <div class="toast" id="toast">✅ Saqlandi</div>
+    </main>
+
+    <!-- Hidden audio -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="music/romantic.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      // ---------- floating hearts ----------
+      const heartsWrap = document.getElementById("hearts");
+      const heartChars = ["💗", "💖", "💕", "❤️", "💞", "🤍"];
+      const HEARTS_COUNT = 16;
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      for (let i = 0; i < HEARTS_COUNT; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent =
+          heartChars[Math.floor(Math.random() * heartChars.length)];
+
+        const left = rand(0, 100);
+        const size = rand(14, 24);
+        const duration = rand(7.5, 14);
+        const delay = rand(0, 6);
+        const drift = `${rand(-40, 40)}px`;
+
+        h.style.left = left + "vw";
+        h.style.fontSize = size + "px";
+        h.style.animationDuration = duration + "s";
+        h.style.animationDelay = delay + "s";
+        h.style.setProperty("--drift", drift);
+
+        heartsWrap.appendChild(h);
+      }
+
+      // ---------- scroll reveal ----------
+      const cards = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      cards.forEach((c) => io.observe(c));
+
+      // ---------- smooth back transition ----------
+      const overlay = document.getElementById("fadeOverlay");
+      const backLink = document.getElementById("backLink");
+      backLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        overlay.classList.add("show");
+        setTimeout(
+          () => (window.location.href = backLink.getAttribute("href")),
+          260
+        );
+      });
+      window.addEventListener("pageshow", () =>
+        overlay.classList.remove("show")
+      );
+
+      // ---------- optional music toggle ----------
+      const musicBtn = document.getElementById("musicBtn");
+      const bgMusic = document.getElementById("bgMusic");
+      let musicOn = false;
+
+      function setMusicLabel() {
+        musicBtn.textContent = musicOn
+          ? "🎵 Musiqa: Yoqilgan"
+          : "🎵 Musiqa: O‘chir";
+      }
+      setMusicLabel();
+
+      musicBtn.addEventListener("click", async () => {
+        try {
+          if (!musicOn) {
+            await bgMusic.play();
+            musicOn = true;
+          } else {
+            bgMusic.pause();
+            musicOn = false;
+          }
+          setMusicLabel();
+        } catch (err) {
+          musicOn = false;
+          setMusicLabel();
+          alert(
+            "Musiqa fayli qo‘shilmagan 🙂\nAgar xohlasangiz, <audio> ichiga mp3 manzilini qo‘ying."
+          );
+        }
+      });
+
+      // =============================
+      // ✅ NEW: Motivation rotator
+      // =============================
+      const motiText = document.getElementById("motiText");
+      const nextMoti = document.getElementById("nextMoti");
+      const copyMoti = document.getElementById("copyMoti");
+
+      const motiList = [
+        "Baxt — bu kichik lahzalarni qadrlashda yashaydi",
+        "Hafa bo‘lishing — o‘sishning bir qismi, sabr qil 🤍",
+        "O‘zingni majburlama, lekin davom etishni unutma ✨",
+        "Men sanga ishonaman sen udalisan 🌸",
+        "Sen kuchlisan. Sen uddalaysan 💪",
+        "Tabassuming — judayam chiroyli shunga har doim kulib yur 😌",
+        "Ko‘z yoshlaringni tomiz, lekin umidni hech qachon tashlama 🕊️",
+        "O‘zingni yomon his qilganingda ham, esla — sen qadrlisan va kuchlisan 💞",
+        "Senga ishonaman. Har doim ❤️",
+      ];
+
+      let motiIndex = 0;
+
+      function setMoti(i) {
+        motiText.style.opacity = 0;
+        motiText.style.transform = "translateY(6px)";
+        setTimeout(() => {
+          motiText.textContent = motiList[i];
+          motiText.style.opacity = 1;
+          motiText.style.transform = "translateY(0)";
+        }, 140);
+      }
+
+      function nextMotiFn() {
+        motiIndex = (motiIndex + 1) % motiList.length;
+        setMoti(motiIndex);
+      }
+
+      setMoti(motiIndex);
+      let motiTimer = setInterval(nextMotiFn, 6000);
+
+      nextMoti.addEventListener("click", () => {
+        clearInterval(motiTimer);
+        nextMotiFn();
+        motiTimer = setInterval(nextMotiFn, 6000);
+      });
+
+      // =============================
+      // ✅ NEW: Copy + Toast
+      // =============================
+      const toast = document.getElementById("toast");
+      function showToast(msg = "✅ Tayyor") {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove("show"), 1200);
+      }
+
+      copyMoti.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(motiText.textContent.trim());
+          showToast("📋 Nusxa olindi");
+        } catch (e) {
+          // fallback
+          const ta = document.createElement("textarea");
+          ta.value = motiText.textContent.trim();
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("📋 Nusxa olindi");
+        }
+      });
+
+      // =============================
+      // ✅ NEW: Like button (saved in localStorage)
+      // =============================
+      const likeBtn = document.getElementById("likeBtn");
+      const liked = localStorage.getItem("love_liked") === "1";
+      if (liked) {
+        likeBtn.classList.add("active");
+        likeBtn.textContent = "❤️";
+      }
+
+      likeBtn.addEventListener("click", () => {
+        const isActive = likeBtn.classList.toggle("active");
+        likeBtn.textContent = isActive ? "❤️" : "🤍";
+        localStorage.setItem("love_liked", isActive ? "1" : "0");
+        showToast(isActive ? "💗 Saqlandi" : "🤍 Bekor qilindi");
+      });
+
+      // =============================
+      // ✅ NEW: Sparkle effect on card click
+      // =============================
+      const sparkleChars = ["✨", "💗", "💖", "🌸"];
+      function sparkleAt(el, x, y) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.textContent =
+          sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        el.appendChild(s);
+        setTimeout(() => s.remove(), 700);
+      }
+
+      document.querySelectorAll(".card, .moti").forEach((box) => {
+        box.addEventListener("click", (e) => {
+          const r = box.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          sparkleAt(box, x, y);
+        });
+      });
+    </script>
+  </body>
+</html>
